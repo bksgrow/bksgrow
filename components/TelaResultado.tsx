@@ -91,6 +91,19 @@ function formatarReceita(texto: string): React.ReactNode[] {
       )
     }
 
+    // Plano 90 dias — "Semana 1-2:", "Mês 2:", etc.
+    if (/^(Semana|M[eê]s)\s/i.test(linha) && linha.includes(':')) {
+      const colonIdx = linha.indexOf(':')
+      const label = linha.slice(0, colonIdx + 1)
+      const content = linha.slice(colonIdx + 1)
+      return (
+        <div key={i} className="flex gap-3 text-white/75 leading-relaxed">
+          <span className="text-gold font-semibold flex-shrink-0 min-w-[90px]">{label}</span>
+          <span>{content}</span>
+        </div>
+      )
+    }
+
     const emojiRegex = /^[\u{1F300}-\u{1F9FF}]/u
     if (emojiRegex.test(linha)) {
       return (

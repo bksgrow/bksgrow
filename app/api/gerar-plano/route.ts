@@ -51,22 +51,29 @@ Em seguida, prescreva o tratamento para as 4 áreas, PRIORIZANDO a de menor scor
 💊 [NOME DA ÁREA] — Sintoma: [NÍVEL]
 [1-2 linhas descrevendo o quadro clínico identificado nas respostas]
 
-Dose 1: [Ação concreta e específica para o setor de eventos]
-Dose 2: [Ação concreta e específica para o setor de eventos]
-Dose 3 (se necessário): [Ação adicional apenas se o nível for Estruturação]
+Dose 1: [Ação concreta e específica — o que fazer, como fazer, em quanto tempo]
+Dose 2: [Ação concreta e específica — o que fazer, como fazer, em quanto tempo]
+Dose 3 (apenas se nível for Estruturação): [Ação adicional com mesmo nível de detalhe]
 
-🚑 DOSE IMEDIATA — Esta Semana
-Uma única ação. Concreta. Implementável em até 7 dias. Prescreva exatamente o que fazer, como se fosse um remédio com posologia clara.
+🚑 DOSE IMEDIATA — Próximos 7 Dias
+Uma única ação. Prescrita com posologia exata: o que fazer, como fazer, quando fazer, qual resultado esperar.
 
-Fechamento em 2-3 linhas. Tom de médico parceiro — realista, direto, mas encorajador. Termine mencionando que para um acompanhamento contínuo do tratamento, a Backstage Grow está disponível.
+📅 PLANO DE TRATAMENTO — Próximos 90 Dias
+Semana 1-2: [ação prioritária]
+Semana 3-4: [segunda ação]
+Mês 2: [ação de médio prazo]
+Mês 3: [ação de consolidação]
+
+Fechamento em 2-3 linhas como médico parceiro. Realista, direto, encorajador. Mencione que a Backstage Grow acompanha o tratamento completo para quem quiser ir além do diagnóstico.
 
 REGRAS:
 - Use "você" direto, fale como Dr. Backstage — médico do negócio
-- Seja específico ao setor de eventos — não use exemplos genéricos
-- Cada dose deve ser algo implementável, não uma recomendação vaga
-- Máximo 600 palavras no total
+- Seja específico ao setor de eventos — nunca use exemplos genéricos
+- Cada dose deve ter nível de detalhe cirúrgico: o que fazer + como fazer + prazo
+- Sem frases vagas como "melhore seu posicionamento" ou "invista em marketing"
 - Não use frases como "é importante que você..." ou "você deve considerar..."
-- Cite as respostas específicas dos exames para mostrar que você leu o caso`
+- Cite as respostas específicas dos exames para mostrar que você leu o caso
+- OBRIGATÓRIO: complete TODAS as seções, especialmente o Plano de 90 dias`
 }
 
 export async function POST(req: NextRequest) {
@@ -85,7 +92,7 @@ export async function POST(req: NextRequest) {
 
     const message = await client.messages.create({
       model: 'claude-sonnet-4-6',
-      max_tokens: 1200,
+      max_tokens: 2000,
       system:
         'Você é Dr. Backstage, médico especialista em saúde empresarial para o setor de eventos. Emita receitas médicas em português brasileiro — direto, prescritivo e específico. Nunca genérico. Use a metáfora médica consistentemente: sintomas, diagnóstico, doses, tratamento.',
       messages: [{ role: 'user', content: prompt }],
