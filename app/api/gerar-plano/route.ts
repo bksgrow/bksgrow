@@ -3,6 +3,8 @@ import type { NextRequest } from 'next/server'
 import type { DadosUsuario, ResultadoDiagnostico } from '@/types'
 import { PERGUNTAS, FASE_INFO } from '@/lib/quiz-data'
 
+export const maxDuration = 60
+
 const client = new Anthropic()
 
 function construirPrompt(dados: DadosUsuario, resultado: ResultadoDiagnostico): string {
@@ -103,9 +105,10 @@ export async function POST(req: NextRequest) {
 
     return Response.json({ plano })
   } catch (error) {
-    console.error('[API] Erro ao gerar plano:', error)
+    const msg = error instanceof Error ? error.message : String(error)
+    console.error('[API] Erro ao gerar plano:', msg)
     return Response.json(
-      { error: 'Falha ao gerar o plano de ação. Tente novamente.' },
+      { error: `Falha ao gerar o plano de ação: ${msg}` },
       { status: 500 }
     )
   }

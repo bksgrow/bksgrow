@@ -57,8 +57,3 @@ export function calcularResultado(respostas: Respostas): ResultadoDiagnostico {
   }
 }
 
-export function faseMaisCritica(scores: Record<Fase, ScoreFase>): Fase {
-  return FASES_ORDEM.reduce((min, fase) =>
-    scores[fase].score < scores[min].score ? fase : min
-  )
-}

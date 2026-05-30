@@ -283,7 +283,7 @@ export default function TelaResultado({ dados, resultado, planoAcao, onReiniciar
             A Backstage Grow implementa cada prescrição junto com você — do diagnóstico à cura.
           </p>
           <a
-            href={`https://wa.me/5511999999999?text=Ol%C3%A1%21+Acabei+de+fazer+a+consulta+com+o+Dr.+Backstage+e+quero+iniciar+o+tratamento+com+a+Backstage+Grow.`}
+            href={`https://api.whatsapp.com/send/?phone=551198577077&text=Ol%C3%A1%21+Acabei+de+fazer+a+consulta+com+o+Dr.+Backstage+e+quero+iniciar+o+tratamento+com+a+Backstage+Grow.&type=phone_number&app_absent=0`}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 bg-gold text-white font-semibold rounded-xl hover:bg-gold-light transition-all duration-300 hover:shadow-lg hover:shadow-gold/20 text-sm"

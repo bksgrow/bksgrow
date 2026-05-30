@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import type { Fase, Nivel, Respostas } from '@/types'
 import { PERGUNTAS, FASE_INFO, FASES_ORDEM } from '@/lib/quiz-data'
 
