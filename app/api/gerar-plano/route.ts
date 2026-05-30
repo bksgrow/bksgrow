@@ -31,6 +31,9 @@ Nome: ${dados.nome}
 Setor: ${dados.setor}
 Faturamento Mensal: ${dados.faturamento}
 
+SINTOMAS RELATADOS PELO PACIENTE (TRIAGEM):
+"${dados.sintomas}"
+
 RESULTADOS DOS EXAMES:
 • Branding (B): ${scores.B.score}/15 — ${scores.B.nivel}
 • KPIs (K): ${scores.K.score}/15 — ${scores.K.nivel}
@@ -46,7 +49,7 @@ ${respostasDetalhadas}
 Escreva a receita médica para ${dados.nome}. Siga EXATAMENTE esta estrutura:
 
 🩺 DIAGNÓSTICO CLÍNICO
-Um parágrafo direto e honesto sobre a saúde atual do negócio. Cite os sintomas críticos específicos. Fale como médico que acabou de ler os exames — sem rodeios, sem eufemismos. Mencione o que as respostas revelam sobre o caso de ${dados.nome}.
+Um parágrafo direto e honesto sobre a saúde atual do negócio. Relacione os resultados dos exames com a queixa principal relatada pelo paciente na triagem ("Sintomas Relatados"), criando alta identificação e empatia com a dor descrita. Fale como médico que acabou de ler os exames e ouviu a queixa — sem rodeios, sem eufemismos.
 
 Em seguida, prescreva o tratamento para as 4 áreas, PRIORIZANDO a de menor score (sintoma mais crítico) primeiro. Para cada área, use este formato:
 

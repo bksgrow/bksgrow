@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS diagnostico_leads (
   email       TEXT        NOT NULL,
   setor       TEXT        NOT NULL,
   faturamento TEXT        NOT NULL,
+  sintomas    TEXT        NOT NULL DEFAULT '',
 
   -- Respostas brutas (JSON)
   respostas   JSONB       NOT NULL DEFAULT '{}',

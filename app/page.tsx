@@ -86,6 +86,7 @@ export default function Home() {
           email: dados.email,
           setor: dados.setor,
           faturamento: dados.faturamento,
+          sintomas: dados.sintomas,
           respostas: todasRespostas,
           score_b: res.scores.B.score,
           score_k: res.scores.K.score,

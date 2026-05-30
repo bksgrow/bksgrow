@@ -14,6 +14,7 @@ export interface LeadRecord {
   email: string
   setor: string
   faturamento: string
+  sintomas: string
   respostas: Record<string, number>
   score_b: number
   score_k: number

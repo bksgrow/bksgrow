@@ -26,6 +26,7 @@ export default function TelaDados({ onAvancar }: Props) {
     email: '',
     setor: '',
     faturamento: '',
+    sintomas: '',
   })
   const [errors, setErrors] = useState<Partial<Record<keyof DadosUsuario, string>>>({})
 
@@ -42,6 +43,7 @@ export default function TelaDados({ onAvancar }: Props) {
     if (!validarEmail(dados.email)) novosErros.email = 'E-mail inválido'
     if (!dados.setor) novosErros.setor = 'Selecione seu setor'
     if (!dados.faturamento) novosErros.faturamento = 'Selecione seu faturamento'
+    if (dados.sintomas.trim().length < 10) novosErros.sintomas = 'Descreva os sintomas com mais detalhes (mínimo 10 caracteres)'
 
     setErrors(novosErros)
     return Object.keys(novosErros).length === 0
@@ -127,6 +129,16 @@ export default function TelaDados({ onAvancar }: Props) {
                 <option key={f} value={f}>{f}</option>
               ))}
             </select>
+          </Field>
+
+          {/* Sintomas (Triagem) */}
+          <Field label="Quais são os principais desafios ou sintomas que a sua empresa enfrenta hoje?" error={errors.sintomas}>
+            <textarea
+              placeholder="Descreva o que não está funcionando bem, onde a empresa trava, perda de margem, etc..."
+              value={dados.sintomas}
+              onChange={(e) => atualizar('sintomas', e.target.value)}
+              className={`${inputClass(!!errors.sintomas)} min-h-[100px] resize-y py-4`}
+            />
           </Field>
 
           {/* Submit */}

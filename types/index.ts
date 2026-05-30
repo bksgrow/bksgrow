@@ -30,6 +30,7 @@ export interface DadosUsuario {
   email: string
   setor: string
   faturamento: string
+  sintomas: string
 }
 
 export type Respostas = Record<string, Nivel>
